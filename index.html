@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wedding Seating Planner</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Font & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <div id="app">
+        <!-- SIDEBAR: GUEST LIST -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>Guest List</h2>
+                <span>Wedding Seating</span>
+            </div>
+
+            <!-- Stats Bar -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span id="stat-total" class="stat-num">0</span>
+                    <span class="stat-label">Total</span>
+                </div>
+                <div class="stat-card">
+                    <span id="stat-seated" class="stat-num" style="color: #10b981;">0</span>
+                    <span class="stat-label">Seated</span>
+                </div>
+                <div class="stat-card">
+                    <span id="stat-unseated" class="stat-num" style="color: #f59e0b;">0</span>
+                    <span class="stat-label">Unseated</span>
+                </div>
+            </div>
+
+            <div class="side-pills">
+                <div class="pill bride">💒 <span id="stat-bride">0</span> Bride's Side</div>
+                <div class="pill groom">🎩 <span id="stat-groom">0</span> Groom's Side</div>
+            </div>
+
+            <!-- Scrollable Guest Search & List -->
+            <div class="guest-search-container">
+                <input type="text" id="search-guests" placeholder="Search guests..." oninput="filterGuests()">
+            </div>
+
+            <div class="guest-list" id="unseated-guest-list">
+                <!-- Dynamically populated -->
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT: SEATING CANVAS -->
+        <main class="main-content">
+            <header class="main-header">
+                <div class="title-area">
+                    <span class="icon">🪑</span>
+                    <div>
+                        <h1>Seating Plan</h1>
+                        <p id="table-count-label">0 tables</p>
+                    </div>
+                </div>
+                <button class="btn-primary" onclick="saveChanges()">Save Changes</button>
+            </header>
+
+            <!-- Add Table Control Bar -->
+            <div class="control-card">
+                <h3>Add Table</h3>
+                <div class="add-table-form">
+                    <input type="text" id="new-table-name" placeholder="Table name (e.g., Table 1)">
+                    <input type="number" id="new-table-capacity" value="10" min="1" max="10">
+                    <button class="btn-secondary" onclick="addTable()">+ Add Table</button>
+                </div>
+            </div>
+
+            <!-- Tables Container Grid -->
+            <div class="tables-grid" id="tables-container">
+                <!-- Dynamically populated -->
+            </div>
+        </main>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" class="loading-overlay">
+        <div class="spinner"></div>
+        <p>Syncing with Google Sheets...</p>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
