@@ -228,8 +228,6 @@ function renderTables() {
         `;
 
         const radius = 100; 
-        const centerX = 190; 
-        const centerY = 150; 
 
         let seatArray = new Array(capacity).fill(null);
         let unassignedToSpecificSeat = [];
@@ -253,8 +251,10 @@ function renderTables() {
 
         for (let i = 0; i < capacity; i++) {
             const angle = (i * 2 * Math.PI) / capacity - Math.PI / 2;
-            const x = Math.round(centerX + radius * Math.cos(angle) - 27); 
-            const y = Math.round(centerY + radius * Math.sin(angle) - 27);
+            
+            // Calculate offsets from center for dynamic responsive centering
+            const offsetX = Math.round(radius * Math.cos(angle)); 
+            const offsetY = Math.round(radius * Math.sin(angle));
 
             const assignedGuest = seatArray[i];
 
@@ -264,7 +264,8 @@ function renderTables() {
                 const displayName = rawName.length > 10 ? rawName.substring(0, 8) + '..' : rawName;
                 const groupIdStr = assignedGuest.groupId;
                 
-                let inlineStyle = `left: ${x}px; top: ${y}px; z-index: 10; cursor: grab;`;
+                // Use calc(50% ...) to perfectly center the table ring
+                let inlineStyle = `left: calc(50% + ${offsetX}px - 27px); top: calc(50% + ${offsetY}px - 27px); z-index: 10; cursor: grab;`;
                 if (groupIdStr) {
                     const groupColor = groupColorMap[groupIdStr];
                     inlineStyle += ` border: 2px solid ${groupColor} !important; background-color: ${groupColor}15 !important; color: ${groupColor} !important; font-weight: 700; box-shadow: 0 0 8px ${groupColor}40;`;
@@ -282,7 +283,7 @@ function renderTables() {
                 `;
             } else {
                 boxHtml += `
-                    <div class="seat-node empty" style="left: ${x}px; top: ${y}px; z-index: 5;"
+                    <div class="seat-node empty" style="left: calc(50% + ${offsetX}px - 27px); top: calc(50% + ${offsetY}px - 27px); z-index: 5;"
                          ondragover="allowDrop(event)"
                          ondragenter="this.style.borderColor='var(--primary)'; this.style.backgroundColor='#f3e8ff'"
                          ondragleave="this.style.borderColor=''; this.style.backgroundColor=''"
